@@ -1,0 +1,137 @@
+{
+  "timestamp": "2025-09-24T21:56:26.551Z",
+  "migrationLog": [
+    {
+      "timestamp": "2025-09-24T21:56:26.172Z",
+      "type": "info",
+      "message": "=== INICIANDO MIGRAÇÃO DE PERMISSÕES ==="
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.284Z",
+      "type": "info",
+      "message": "Conectado ao banco de dados"
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.284Z",
+      "type": "info",
+      "message": "Carregando dados existentes..."
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.345Z",
+      "type": "info",
+      "message": "Encontrados: 6 usuários para migração"
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.382Z",
+      "type": "error",
+      "message": "Erro ao migrar usuário admin@framboesas.com: User validation failed: permissionsHistory.0.modifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"modifiedBy\" because of \"BSONError\", createdBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"createdBy\" because of \"BSONError\", lastModifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"lastModifiedBy\" because of \"BSONError\", permissionsHistory.0.action: `initialized` is not a valid enum value for path `action`., permissionsHistory.0.previousValue: Path `previousValue` is required."
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.404Z",
+      "type": "error",
+      "message": "Erro ao migrar usuário teste@email.com: User validation failed: permissionsHistory.0.modifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"modifiedBy\" because of \"BSONError\", createdBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"createdBy\" because of \"BSONError\", lastModifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"lastModifiedBy\" because of \"BSONError\", permissionsHistory.0.action: `initialized` is not a valid enum value for path `action`., permissionsHistory.0.previousValue: Path `previousValue` is required."
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.413Z",
+      "type": "error",
+      "message": "Erro ao migrar usuário joao.teste@email.com: User validation failed: permissionsHistory.0.modifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"modifiedBy\" because of \"BSONError\", createdBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"createdBy\" because of \"BSONError\", lastModifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"lastModifiedBy\" because of \"BSONError\", permissionsHistory.0.action: `initialized` is not a valid enum value for path `action`., permissionsHistory.0.previousValue: Path `previousValue` is required."
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.435Z",
+      "type": "error",
+      "message": "Erro ao migrar usuário laerci@reset.inf.br: User validation failed: permissionsHistory.0.modifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"modifiedBy\" because of \"BSONError\", createdBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"createdBy\" because of \"BSONError\", lastModifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"lastModifiedBy\" because of \"BSONError\", permissionsHistory.0.action: `initialized` is not a valid enum value for path `action`., permissionsHistory.0.previousValue: Path `previousValue` is required."
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.452Z",
+      "type": "error",
+      "message": "Erro ao migrar usuário teste.crud@email.com: User validation failed: permissionsHistory.0.modifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"modifiedBy\" because of \"BSONError\", createdBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"createdBy\" because of \"BSONError\", lastModifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"lastModifiedBy\" because of \"BSONError\", permissionsHistory.0.action: `initialized` is not a valid enum value for path `action`., permissionsHistory.0.previousValue: Path `previousValue` is required."
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.487Z",
+      "type": "error",
+      "message": "Erro ao migrar usuário admin@sistema.com: User validation failed: permissionsHistory.0.modifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"modifiedBy\" because of \"BSONError\", createdBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"createdBy\" because of \"BSONError\", lastModifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"lastModifiedBy\" because of \"BSONError\", permissionsHistory.0.action: `initialized` is not a valid enum value for path `action`., permissionsHistory.0.previousValue: Path `previousValue` is required."
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.488Z",
+      "type": "info",
+      "message": "Migração concluída: 0 usuários migrados, 6 erros"
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.488Z",
+      "type": "info",
+      "message": "Validando migração..."
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.531Z",
+      "type": "info",
+      "message": "Usuário admin@framboesas.com validado - Dashboard view: true"
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.532Z",
+      "type": "info",
+      "message": "Usuário teste@email.com validado - Dashboard view: true"
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.533Z",
+      "type": "info",
+      "message": "Usuário joao.teste@email.com validado - Dashboard view: false"
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.536Z",
+      "type": "info",
+      "message": "Usuário laerci@reset.inf.br validado - Dashboard view: true"
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.547Z",
+      "type": "info",
+      "message": "Usuário teste.crud@email.com validado - Dashboard view: true"
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.549Z",
+      "type": "info",
+      "message": "Usuário admin@sistema.com validado - Dashboard view: true"
+    },
+    {
+      "timestamp": "2025-09-24T21:56:26.550Z",
+      "type": "info",
+      "message": "Validação concluída: 0 erros encontrados"
+    }
+  ],
+  "errors": [
+    {
+      "userId": "68cb27577027a127f3910b8d",
+      "email": "admin@framboesas.com",
+      "error": "User validation failed: permissionsHistory.0.modifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"modifiedBy\" because of \"BSONError\", createdBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"createdBy\" because of \"BSONError\", lastModifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"lastModifiedBy\" because of \"BSONError\", permissionsHistory.0.action: `initialized` is not a valid enum value for path `action`., permissionsHistory.0.previousValue: Path `previousValue` is required."
+    },
+    {
+      "userId": "68cd56be6cc43ca6735e12cc",
+      "email": "teste@email.com",
+      "error": "User validation failed: permissionsHistory.0.modifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"modifiedBy\" because of \"BSONError\", createdBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"createdBy\" because of \"BSONError\", lastModifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"lastModifiedBy\" because of \"BSONError\", permissionsHistory.0.action: `initialized` is not a valid enum value for path `action`., permissionsHistory.0.previousValue: Path `previousValue` is required."
+    },
+    {
+      "userId": "68cd572a6cc43ca6735e12dc",
+      "email": "joao.teste@email.com",
+      "error": "User validation failed: permissionsHistory.0.modifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"modifiedBy\" because of \"BSONError\", createdBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"createdBy\" because of \"BSONError\", lastModifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"lastModifiedBy\" because of \"BSONError\", permissionsHistory.0.action: `initialized` is not a valid enum value for path `action`., permissionsHistory.0.previousValue: Path `previousValue` is required."
+    },
+    {
+      "userId": "68cd58581e7622438a47b8e1",
+      "email": "laerci@reset.inf.br",
+      "error": "User validation failed: permissionsHistory.0.modifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"modifiedBy\" because of \"BSONError\", createdBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"createdBy\" because of \"BSONError\", lastModifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"lastModifiedBy\" because of \"BSONError\", permissionsHistory.0.action: `initialized` is not a valid enum value for path `action`., permissionsHistory.0.previousValue: Path `previousValue` is required."
+    },
+    {
+      "userId": "68cd88986dbea43e72dbce20",
+      "email": "teste.crud@email.com",
+      "error": "User validation failed: permissionsHistory.0.modifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"modifiedBy\" because of \"BSONError\", createdBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"createdBy\" because of \"BSONError\", lastModifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"lastModifiedBy\" because of \"BSONError\", permissionsHistory.0.action: `initialized` is not a valid enum value for path `action`., permissionsHistory.0.previousValue: Path `previousValue` is required."
+    },
+    {
+      "userId": "68d44593a60b1479e3d34772",
+      "email": "admin@sistema.com",
+      "error": "User validation failed: permissionsHistory.0.modifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"modifiedBy\" because of \"BSONError\", createdBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"createdBy\" because of \"BSONError\", lastModifiedBy: Cast to ObjectId failed for value \"system_migration\" (type string) at path \"lastModifiedBy\" because of \"BSONError\", permissionsHistory.0.action: `initialized` is not a valid enum value for path `action`., permissionsHistory.0.previousValue: Path `previousValue` is required."
+    }
+  ],
+  "summary": {
+    "totalLogs": 19,
+    "totalErrors": 6,
+    "success": false
+  }
+}

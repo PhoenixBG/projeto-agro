@@ -1,0 +1,16 @@
+{
+  "name": "Teste Interface UI",
+  "type": "defensivo",
+  "activeIngredient": "Teste Ativo",
+  "concentration": "100 g/L",
+  "manufacturer": "Fabricante Teste",
+  "registrationNumber": "12345-67890",
+  "toxicityClass": "III",
+  "environmentalClass": "II",
+  "unit": "litro",
+  "expirationDate": "2025-12-31",
+  "currentStock": 100,
+  "minStock": 10,
+  "maxStock": 500,
+  "cost": 50.00
+}

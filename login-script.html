@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Automático - Sistema Agro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .success { color: #28a745; background: #d4edda; padding: 15px; border-radius: 4px; margin: 10px 0; }
+        .error { color: #dc3545; background: #f8d7da; padding: 15px; border-radius: 4px; margin: 10px 0; }
+        .info { color: #17a2b8; background: #d1ecf1; padding: 15px; border-radius: 4px; margin: 10px 0; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 16px;
+        }
+        button:hover { background: #0056b3; }
+        .clear-btn { background: #dc3545; }
+        .clear-btn:hover { background: #c82333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Login Automático - Sistema Agro</h1>
+        <p>Este script faz login automático e injeta o token no localStorage.</p>
+        
+        <div id="status"></div>
+        
+        <button onclick="doAutoLogin()">🔐 Fazer Login e Ir para Receitas</button>
+        <button onclick="checkAuth()">🔍 Verificar Autenticação</button>
+        <button onclick="clearAuth()" class="clear-btn">🗑️ Limpar Autenticação</button>
+        
+        <div id="authInfo"></div>
+    </div>
+
+    <script>
+        async function doAutoLogin() {
+            try {
+                updateStatus('🔄 Fazendo login...', 'info');
+                
+                const response = await fetch('http://localhost:5002/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: 'admin@framboesas.com',
+                        password: 'admin123'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Salvar tokens no localStorage
+                    localStorage.setItem('authToken', data.data.token);
+                    localStorage.setItem('refreshToken', data.data.refreshToken);
+                    localStorage.setItem('userData', JSON.stringify(data.data.user));
+                    
+                    updateStatus(`✅ Login realizado com sucesso!<br>👤 Usuário: ${data.data.user.name}<br>📧 Email: ${data.data.user.email}`, 'success');
+                    
+                    // Aguardar um pouco e redirecionar
+                    setTimeout(() => {
+                        window.location.href = 'http://localhost:5173/recipes';
+                    }, 2000);
+                } else {
+                    updateStatus(`❌ Erro no login: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                updateStatus(`❌ Erro na conexão: ${error.message}<br>Verifique se o servidor backend está rodando na porta 5002`, 'error');
+            }
+        }
+        
+        function checkAuth() {
+            const authToken = localStorage.getItem('authToken');
+            const userData = localStorage.getItem('userData');
+            
+            if (authToken && userData) {
+                const user = JSON.parse(userData);
+                updateStatus(`✅ Usuário está logado!<br>👤 Nome: ${user.name}<br>📧 Email: ${user.email}<br>🔑 Token presente`, 'success');
+            } else {
+                updateStatus('❌ Usuário não está logado', 'error');
+            }
+        }
+        
+        function clearAuth() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('refreshToken');
+            localStorage.removeItem('userData');
+            updateStatus('🗑️ Autenticação limpa do localStorage', 'info');
+        }
+        
+        function updateStatus(message, type) {
+            document.getElementById('status').innerHTML = `<div class="${type}">${message}</div>`;
+        }
+        
+        // Verificar autenticação ao carregar a página
+        window.onload = function() {
+            checkAuth();
+        };
+    </script>
+</body>
+</html>

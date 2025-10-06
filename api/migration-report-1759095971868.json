@@ -1,0 +1,66 @@
+{
+  "timestamp": "2025-09-28T21:46:11.867Z",
+  "migrationLog": [
+    {
+      "timestamp": "2025-09-28T21:46:11.594Z",
+      "type": "info",
+      "message": "=== INICIANDO MIGRAÇÃO DE PERMISSÕES ==="
+    },
+    {
+      "timestamp": "2025-09-28T21:46:11.709Z",
+      "type": "info",
+      "message": "Conectado ao banco de dados"
+    },
+    {
+      "timestamp": "2025-09-28T21:46:11.709Z",
+      "type": "info",
+      "message": "Carregando dados existentes..."
+    },
+    {
+      "timestamp": "2025-09-28T21:46:11.747Z",
+      "type": "info",
+      "message": "Encontrados: 2 usuários para migração"
+    },
+    {
+      "timestamp": "2025-09-28T21:46:11.817Z",
+      "type": "info",
+      "message": "Usuário migrado: admin@framboesas.com"
+    },
+    {
+      "timestamp": "2025-09-28T21:46:11.851Z",
+      "type": "info",
+      "message": "Usuário migrado: admin@sistema.com"
+    },
+    {
+      "timestamp": "2025-09-28T21:46:11.851Z",
+      "type": "info",
+      "message": "Migração concluída: 2 usuários migrados, 0 erros"
+    },
+    {
+      "timestamp": "2025-09-28T21:46:11.852Z",
+      "type": "info",
+      "message": "Validando migração..."
+    },
+    {
+      "timestamp": "2025-09-28T21:46:11.866Z",
+      "type": "info",
+      "message": "Usuário admin@framboesas.com validado - Dashboard view: true"
+    },
+    {
+      "timestamp": "2025-09-28T21:46:11.867Z",
+      "type": "info",
+      "message": "Usuário admin@sistema.com validado - Dashboard view: true"
+    },
+    {
+      "timestamp": "2025-09-28T21:46:11.867Z",
+      "type": "info",
+      "message": "Validação concluída: 0 erros encontrados"
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "totalLogs": 11,
+    "totalErrors": 0,
+    "success": true
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "timestamp": "2025-09-27T21:46:58.673Z",
+  "tests": [
+    {
+      "name": "Login Admin",
+      "passed": true,
+      "details": {
+        "email": "admin@framboesas.com",
+        "role": "Admin",
+        "permissions": {
+          "dashboard": {
+            "view": true,
+            "export": true
+          },
+          "producao": {
+            "view": true,
+            "create": true,
+            "edit": true,
+            "delete": true
+          },
+          "estoque": {
+            "view": true,
+            "create": true,
+            "edit": true,
+            "delete": true,
+            "manage": true
+          },
+          "pedidos": {
+            "view": true,
+            "create": true,
+            "edit": true,
+            "delete": true,
+            "manage": true
+          },
+          "relatorios": {
+            "view": true,
+            "export": true,
+            "print": true
+          },
+          "usuarios": {
+            "view": true,
+            "create": true,
+            "edit": true,
+            "delete": true,
+            "manage": true
+          },
+          "cadastros": {
+            "view": true,
+            "create": true,
+            "edit": true,
+            "delete": true
+          }
+        }
+      },
+      "error": null,
+      "timestamp": "2025-09-27T21:46:59.111Z"
+    },
+    {
+      "name": "Login João Silva",
+      "passed": false,
+      "details": null,
+      "error": "Credenciais inválidas",
+      "timestamp": "2025-09-27T21:46:59.238Z"
+    },
+    {
+      "name": "hasPermission Admin - usuarios.manage",
+      "passed": true,
+      "details": {
+        "role": "Admin",
+        "module": "usuarios",
+        "action": "manage",
+        "expected": true,
+        "actual": true
+      },
+      "error": null,
+      "timestamp": "2025-09-27T21:46:59.239Z"
+    },
+    {
+      "name": "hasPermission Admin - dashboard.view",
+      "passed": true,
+      "details": {
+        "role": "Admin",
+        "module": "dashboard",
+        "action": "view",
+        "expected": true,
+        "actual": true
+      },
+      "error": null,
+      "timestamp": "2025-09-27T21:46:59.239Z"
+    },
+    {
+      "name": "Grant/Revoke Permissions",
+      "passed": true,
+      "details": {
+        "userId": "68d8593fb292e04e243e79ca",
+        "module": "estoque",
+        "action": "edit",
+        "grantSuccess": true,
+        "revokeSuccess": true
+      },
+      "error": null,
+      "timestamp": "2025-09-27T21:46:59.332Z"
+    },
+    {
+      "name": "Histórico de permissões",
+      "passed": false,
+      "details": {
+        "historyExists": false,
+        "historyCount": 0
+      },
+      "error": "Erro interno do servidor",
+      "timestamp": "2025-09-27T21:46:59.345Z"
+    },
+    {
+      "name": "Middleware - Sem token",
+      "passed": true,
+      "details": {
+        "expectedStatus": 401,
+        "actualStatus": 401
+      },
+      "error": null,
+      "timestamp": "2025-09-27T21:46:59.382Z"
+    },
+    {
+      "name": "Middleware - Token inválido",
+      "passed": true,
+      "details": {
+        "expectedStatus": 401,
+        "actualStatus": 401
+      },
+      "error": null,
+      "timestamp": "2025-09-27T21:46:59.388Z"
+    },
+    {
+      "name": "Middleware - Token válido",
+      "passed": true,
+      "details": {
+        "status": 200
+      },
+      "error": null,
+      "timestamp": "2025-09-27T21:46:59.446Z"
+    },
+    {
+      "name": "Criação de usuário",
+      "passed": true,
+      "details": {
+        "email": "teste1759009619447@framboesas.com",
+        "role": "Admin",
+        "hasDefaultPermissions": true,
+        "userId": "68d85b53b292e04e243e7a6d"
+      },
+      "error": null,
+      "timestamp": "2025-09-27T21:46:59.590Z"
+    },
+    {
+      "name": "Listagem de usuários",
+      "passed": true,
+      "details": {
+        "userCount": 8
+      },
+      "error": null,
+      "timestamp": "2025-09-27T21:46:59.663Z"
+    },
+    {
+      "name": "Busca de usuários",
+      "passed": false,
+      "details": {
+        "searchTerm": "admin",
+        "resultsCount": 0,
+        "success": false
+      },
+      "error": "ID de usuário inválido",
+      "timestamp": "2025-09-27T21:46:59.679Z"
+    }
+  ],
+  "summary": {
+    "total": 12,
+    "passed": 9,
+    "failed": 3
+  }
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar Autenticação</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .info {
+            background-color: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .error {
+            background-color: #ffe7e7;
+            border: 1px solid #ffb3b3;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .success {
+            background-color: #e7ffe7;
+            border: 1px solid #b3ffb3;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Verificar Autenticação - Sistema Agro</h1>
+        
+        <button onclick="checkAuth()">Verificar Token no LocalStorage</button>
+        <button onclick="doLogin()">Fazer Login</button>
+        <button onclick="testRecipesAPI()">Testar API de Receitas</button>
+        <button onclick="clearAuth()">Limpar Autenticação</button>
+        <button onclick="goToRecipes()">Ir para Receitas</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5001/api';
+        
+        function showResult(message, type = 'info') {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `<div class="${type}">${message}</div>`;
+        }
+        
+        function checkAuth() {
+            const authToken = localStorage.getItem('authToken');
+            const refreshToken = localStorage.getItem('refreshToken');
+            const userData = localStorage.getItem('userData');
+            
+            let message = '<h3>Status da Autenticação:</h3>';
+            
+            if (authToken) {
+                message += `<p><strong>Token de Autenticação:</strong> Presente (${authToken.substring(0, 20)}...)</p>`;
+            } else {
+                message += '<p><strong>Token de Autenticação:</strong> Não encontrado</p>';
+            }
+            
+            if (refreshToken) {
+                message += `<p><strong>Refresh Token:</strong> Presente (${refreshToken.substring(0, 20)}...)</p>`;
+            } else {
+                message += '<p><strong>Refresh Token:</strong> Não encontrado</p>';
+            }
+            
+            if (userData) {
+                try {
+                    const user = JSON.parse(userData);
+                    message += `<p><strong>Dados do Usuário:</strong></p><pre>${JSON.stringify(user, null, 2)}</pre>`;
+                } catch (e) {
+                    message += '<p><strong>Dados do Usuário:</strong> Formato inválido</p>';
+                }
+            } else {
+                message += '<p><strong>Dados do Usuário:</strong> Não encontrados</p>';
+            }
+            
+            const type = authToken ? 'success' : 'error';
+            showResult(message, type);
+        }
+        
+        async function doLogin() {
+            try {
+                showResult('Fazendo login...', 'info');
+                
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: 'admin@sistema.com',
+                        password: 'admin123'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Salvar tokens no localStorage
+                    localStorage.setItem('authToken', data.data.token);
+                    localStorage.setItem('refreshToken', data.data.refreshToken);
+                    localStorage.setItem('userData', JSON.stringify(data.data.user));
+                    
+                    showResult(`<h3>Login realizado com sucesso!</h3>
+                               <p><strong>Usuário:</strong> ${data.data.user.name}</p>
+                               <p><strong>Email:</strong> ${data.data.user.email}</p>
+                               <p><strong>Papel:</strong> ${data.data.user.role}</p>
+                               <p><strong>Token salvo no localStorage</strong></p>`, 'success');
+                } else {
+                    showResult(`Erro no login: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                showResult(`Erro na requisição: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testRecipesAPI() {
+            try {
+                const authToken = localStorage.getItem('authToken');
+                
+                if (!authToken) {
+                    showResult('Token de autenticação não encontrado. Faça login primeiro.', 'error');
+                    return;
+                }
+                
+                showResult('Testando API de receitas...', 'info');
+                
+                const response = await fetch(`${API_BASE}/agronomic-recipes`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    let message = `<h3>API de Receitas funcionando!</h3>
+                                  <p><strong>Total de receitas:</strong> ${data.data.length}</p>
+                                  <p><strong>Paginação:</strong> Página ${data.pagination.page} de ${data.pagination.totalPages}</p>`;
+                    
+                    if (data.data.length > 0) {
+                        message += '<h4>Receitas encontradas:</h4>';
+                        data.data.forEach((recipe, index) => {
+                            message += `<p><strong>${index + 1}.</strong> ${recipe.name} - Status: ${recipe.status}</p>`;
+                        });
+                    }
+                    
+                    showResult(message, 'success');
+                } else {
+                    showResult(`Erro na API: ${data.message || 'Erro desconhecido'}`, 'error');
+                }
+            } catch (error) {
+                showResult(`Erro na requisição: ${error.message}`, 'error');
+            }
+        }
+        
+        function clearAuth() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('refreshToken');
+            localStorage.removeItem('userData');
+            showResult('Autenticação limpa do localStorage', 'info');
+        }
+        
+        function goToRecipes() {
+            window.location.href = 'http://localhost:5173/recipes';
+        }
+        
+        // Verificar autenticação ao carregar a página
+        window.onload = function() {
+            checkAuth();
+        };
+    </script>
+</body>
+</html>

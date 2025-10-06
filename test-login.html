@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Login</title>
+</head>
+<body>
+    <h1>Teste de Login - Sistema Agro</h1>
+    <button onclick="fazerLogin()">Fazer Login</button>
+    <button onclick="irParaReceitas()">Ir para Receitas</button>
+    <div id="resultado"></div>
+
+    <script>
+        async function fazerLogin() {
+            try {
+                const response = await fetch('http://localhost:5001/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: 'admin@sistema.com',
+                        password: 'admin123'
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Salvar no localStorage
+                    localStorage.setItem('authToken', data.data.token);
+                    localStorage.setItem('refreshToken', data.data.refreshToken);
+                    localStorage.setItem('user', JSON.stringify(data.data.user));
+                    
+                    document.getElementById('resultado').innerHTML = 
+                        '<p style="color: green;">Login realizado com sucesso!</p>' +
+                        '<p>Token: ' + data.data.token.substring(0, 50) + '...</p>';
+                } else {
+                    document.getElementById('resultado').innerHTML = 
+                        '<p style="color: red;">Erro no login: ' + data.message + '</p>';
+                }
+            } catch (error) {
+                document.getElementById('resultado').innerHTML = 
+                    '<p style="color: red;">Erro na requisição: ' + error.message + '</p>';
+            }
+        }
+
+        function irParaReceitas() {
+            window.location.href = 'http://localhost:5173/recipes';
+        }
+
+        // Verificar se já está logado
+        window.onload = function() {
+            const token = localStorage.getItem('authToken');
+            if (token) {
+                document.getElementById('resultado').innerHTML = 
+                    '<p style="color: blue;">Já existe um token no localStorage</p>' +
+                    '<p>Token: ' + token.substring(0, 50) + '...</p>';
+            }
+        }
+    </script>
+</body>
+</html>

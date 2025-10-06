@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Injetar Token - Sistema Agro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .success {
+            color: #4CAF50;
+            font-size: 18px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema Agro - Injetar Token</h1>
+        <p>Clique no botão abaixo para injetar o token de autenticação no localStorage:</p>
+        
+        <button onclick="injectToken()">Injetar Token de Admin</button>
+        <button onclick="goToRecipes()">Ir para Receitas</button>
+        <button onclick="clearAuth()">Limpar Autenticação</button>
+        
+        <div id="status"></div>
+    </div>
+
+    <script>
+        function injectToken() {
+            // Token obtido do curl de login
+            const authToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OGRiMDg2NGYzYjU1ZGJiMGZkYWEyMWUiLCJpYXQiOjE3NTk0MTUyNDUsImV4cCI6MTc1OTUwMTY0NX0.1Hev3c0Cr3902h7tTOCCPQduSU-jIAfz6gQe3ANo2S0';
+            const refreshToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OGRiMDg2NGYzYjU1ZGJiMGZkYWEyMWUiLCJ0eXBlIjoicmVmcmVzaCIsImlhdCI6MTc1OTQxNTI0NSwiZXhwIjoxNzYwMDIwMDQ1fQ.9Fw9h-Z9yVkEEhF1IigIgntR3iQr0zZPCfcQ82IsOYA';
+            
+            const userData = {
+                "permissions": {
+                    "dashboard": {"view": true, "export": true},
+                    "producao": {"view": true, "create": true, "edit": true, "delete": true},
+                    "estoque": {"view": true, "create": true, "edit": true, "delete": true, "manage": true},
+                    "pedidos": {"view": true, "create": true, "edit": true, "delete": true, "manage": true},
+                    "relatorios": {"view": true, "export": true, "print": true},
+                    "usuarios": {"view": true, "create": true, "edit": true, "delete": true, "manage": true},
+                    "cadastros": {"view": true, "create": true, "edit": true, "delete": true},
+                    "applications": {"view": true, "create": true, "edit": true, "delete": true, "manage": true},
+                    "receitas": {"view": true, "create": true, "edit": true, "delete": true, "manage": true},
+                    "fornecedores": {"view": true, "create": true, "edit": true, "delete": true, "manage": false},
+                    "permissoes": {"view": true, "create": true, "edit": true, "delete": true, "manage": true}
+                },
+                "_id": "68db0864f3b55dbb0fdaa21e",
+                "name": "Administrador",
+                "email": "admin@sistema.com",
+                "phone": "5499995176661",
+                "role": "Admin",
+                "isActive": true
+            };
+            
+            // Salvar no localStorage
+            localStorage.setItem('authToken', authToken);
+            localStorage.setItem('refreshToken', refreshToken);
+            localStorage.setItem('userData', JSON.stringify(userData));
+            
+            document.getElementById('status').innerHTML = 
+                '<div class="success">✅ Token injetado com sucesso!<br>👤 Usuário: Administrador<br>📧 Email: admin@sistema.com</div>';
+        }
+        
+        function goToRecipes() {
+            window.location.href = 'http://localhost:5173/recipes';
+        }
+        
+        function clearAuth() {
+            localStorage.clear();
+            document.getElementById('status').innerHTML = 
+                '<div style="color: #f44336;">🗑️ Autenticação limpa!</div>';
+        }
+        
+        // Verificar se já está logado
+        window.onload = function() {
+            const authToken = localStorage.getItem('authToken');
+            if (authToken) {
+                const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+                document.getElementById('status').innerHTML = 
+                    '<div class="success">✅ Usuário já está logado!<br>👤 Usuário: ' + userData.name + '</div>';
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+{
+  "timestamp": "2025-09-27T21:32:44.014Z",
+  "migrationLog": [
+    {
+      "timestamp": "2025-09-27T21:32:43.489Z",
+      "type": "info",
+      "message": "=== INICIANDO MIGRAÇÃO DE PERMISSÕES ==="
+    },
+    {
+      "timestamp": "2025-09-27T21:32:43.573Z",
+      "type": "info",
+      "message": "Conectado ao banco de dados"
+    },
+    {
+      "timestamp": "2025-09-27T21:32:43.575Z",
+      "type": "info",
+      "message": "Carregando dados existentes..."
+    },
+    {
+      "timestamp": "2025-09-27T21:32:43.778Z",
+      "type": "info",
+      "message": "Encontrados: 6 usuários para migração"
+    },
+    {
+      "timestamp": "2025-09-27T21:32:43.892Z",
+      "type": "info",
+      "message": "Usuário migrado: admin@framboesas.com"
+    },
+    {
+      "timestamp": "2025-09-27T21:32:43.910Z",
+      "type": "info",
+      "message": "Usuário migrado: teste@email.com"
+    },
+    {
+      "timestamp": "2025-09-27T21:32:43.922Z",
+      "type": "info",
+      "message": "Usuário migrado: joao.teste@email.com"
+    },
+    {
+      "timestamp": "2025-09-27T21:32:43.950Z",
+      "type": "info",
+      "message": "Usuário migrado: laerci@reset.inf.br"
+    },
+    {
+      "timestamp": "2025-09-27T21:32:43.967Z",
+      "type": "info",
+      "message": "Usuário migrado: teste.crud@email.com"
+    },
+    {
+      "timestamp": "2025-09-27T21:32:43.979Z",
+      "type": "info",
+      "message": "Usuário migrado: admin@sistema.com"
+    },
+    {
+      "timestamp": "2025-09-27T21:32:43.979Z",
+      "type": "info",
+      "message": "Migração concluída: 6 usuários migrados, 0 erros"
+    },
+    {
+      "timestamp": "2025-09-27T21:32:43.979Z",
+      "type": "info",
+      "message": "Validando migração..."
+    },
+    {
+      "timestamp": "2025-09-27T21:32:44.007Z",
+      "type": "info",
+      "message": "Usuário admin@framboesas.com validado - Dashboard view: true"
+    },
+    {
+      "timestamp": "2025-09-27T21:32:44.008Z",
+      "type": "info",
+      "message": "Usuário teste@email.com validado - Dashboard view: true"
+    },
+    {
+      "timestamp": "2025-09-27T21:32:44.010Z",
+      "type": "info",
+      "message": "Usuário joao.teste@email.com validado - Dashboard view: true"
+    },
+    {
+      "timestamp": "2025-09-27T21:32:44.011Z",
+      "type": "info",
+      "message": "Usuário laerci@reset.inf.br validado - Dashboard view: true"
+    },
+    {
+      "timestamp": "2025-09-27T21:32:44.013Z",
+      "type": "info",
+      "message": "Usuário teste.crud@email.com validado - Dashboard view: true"
+    },
+    {
+      "timestamp": "2025-09-27T21:32:44.013Z",
+      "type": "info",
+      "message": "Usuário admin@sistema.com validado - Dashboard view: true"
+    },
+    {
+      "timestamp": "2025-09-27T21:32:44.013Z",
+      "type": "info",
+      "message": "Validação concluída: 0 erros encontrados"
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "totalLogs": 19,
+    "totalErrors": 0,
+    "success": true
+  }
+}
